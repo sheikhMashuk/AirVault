@@ -1,0 +1,11 @@
+{
+  // Compiles src/ to plain JavaScript in dist/ for `npm start` (`npm run build`).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true
+  },
+  "include": ["src"]
+}
