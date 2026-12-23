@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/*
+ * AirVault design tokens. Each one becomes a Tailwind utility automatically
+ * (bg-brand-700, text-accent-400, ring-brand-600/20, ...).
+ *
+ * brand  - deep "vault" navy: primary actions, headings, the header and the footer.
+ * accent - safety amber: high-visibility calls to action such as the call button.
+ *          Pair it with brand-950 text; white text on amber fails WCAG contrast.
+ */
+@theme {
+  --color-brand-50: #f0f6fc;
+  --color-brand-100: #dce9f7;
+  --color-brand-200: #bfd6f0;
+  --color-brand-300: #93b9e4;
+  --color-brand-400: #6095d4;
+  --color-brand-500: #3d76c2;
+  --color-brand-600: #2b5ca5;
+  --color-brand-700: #244a86;
+  --color-brand-800: #213f6f;
+  --color-brand-900: #1f365c;
+  --color-brand-950: #14223b;
+
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+  --color-accent-950: #451a03;
+}
+
+@layer base {
+  html {
+    /* Keeps in-page jumps (such as the skip link) clear of the sticky header. */
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-950;
+  }
+
+  /* Stops the page behind an open modal <dialog> from scrolling. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+}
