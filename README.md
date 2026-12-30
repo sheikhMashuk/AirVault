@@ -4,6 +4,14 @@ AirVault is the online trade counter for Advanced Air Parts Pty Ltd, an HVAC and
 
 It is a MERN project in plain JavaScript: MongoDB, Express, React and Node.js, with Tailwind CSS for styling, the Context API for login state and JWT for authentication.
 
+## Tasks
+
+| Task | Branch |
+| --- | --- |
+| Task 2: Common layout components | [task-2-layout-components](https://github.com/sheikhMashuk/AirVault/tree/task-2-layout-components) |
+| Task 3: Backend structure | [task-3-backend-structure](https://github.com/sheikhMashuk/AirVault/tree/task-3-backend-structure) |
+| Week 1: Setup and authentication | [week-1-setup-and-authentication](https://github.com/sheikhMashuk/AirVault/tree/week-1-setup-and-authentication) |
+
 ## Week 1: Setup and Authentication
 
 | Requirement | Where it is |
