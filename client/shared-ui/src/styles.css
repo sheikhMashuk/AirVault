@@ -16,6 +16,7 @@
   --color-copper-tint: #f9d9c4;
   --color-frost: #25788f;
   --color-danger: #b3261e;
+  --color-success: #1c7a4c;
 
   --animate-flow: flow 1.8s linear infinite;
 
@@ -49,4 +50,20 @@
     outline: 3px solid var(--color-frost);
     outline-offset: 2px;
   }
+}
+
+@utility plate-label {
+  @apply text-xs font-semibold tracking-wide uppercase;
+  font-stretch: 80%;
+}
+
+@utility plate {
+  --rivet: #71878f 0 3px, #ffffff 3.5px 4.5px, transparent 5px;
+  background:
+    radial-gradient(circle at 14px 14px, var(--rivet)),
+    radial-gradient(circle at calc(100% - 14px) 14px, var(--rivet)),
+    radial-gradient(circle at 14px calc(100% - 14px), var(--rivet)),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), var(--rivet)),
+    repeating-linear-gradient(90deg, rgb(16 41 47 / 0.03) 0 1px, transparent 1px 3px),
+    linear-gradient(170deg, #fbfcfc, #dde5e8 48%, #f0f4f5 62%, #d3dde0);
 }

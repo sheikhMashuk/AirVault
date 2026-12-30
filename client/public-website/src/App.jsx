@@ -1,4 +1,4 @@
-import { Button, CallButton, Footer, Header } from '@airvault/shared-ui';
+import { Button, CallButton, Footer, Header, USER_PANEL_URL } from '@airvault/shared-ui';
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import Contact from './pages/Contact.jsx';
@@ -15,7 +15,10 @@ function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <Header links={links}>
-        <Button to="/contact">Ask about a part</Button>
+        <Button variant="secondary" href={`${USER_PANEL_URL}/login`}>
+          Log in
+        </Button>
+        <Button href={`${USER_PANEL_URL}/register`}>Open a trade account</Button>
       </Header>
       <main className="flex-1">
         <Outlet />

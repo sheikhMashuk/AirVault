@@ -5,15 +5,21 @@
   "type": "module",
   "workspaces": [
     "public-website",
+    "user-panel",
+    "web-admin",
     "shared-ui"
   ],
   "scripts": {
-    "dev": "npm run dev -w public-website",
-    "build": "npm run build -w public-website"
+    "dev": "concurrently --names website,user,admin \"npm:dev:*\"",
+    "dev:website": "npm run dev -w public-website",
+    "dev:user": "npm run dev -w user-panel",
+    "dev:admin": "npm run dev -w web-admin",
+    "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.6"
   }

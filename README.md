@@ -1,25 +1,30 @@
 # AirVault
 
-AirVault is the online trade counter for Advanced Air Parts Pty Ltd, an HVAC and refrigeration parts supplier in Guildford NSW 2161.
+AirVault is the online trade counter for Advanced Air Parts Pty Ltd, an HVAC and refrigeration parts supplier in Guildford NSW 2161. Licensed tradespeople open a trade account and log in here.
 
-## Task 3: Backend Structure
+It is a MERN project in plain JavaScript: MongoDB, Express, React and Node.js, with Tailwind CSS for styling, the Context API for login state and JWT for authentication.
 
-An Express API in plain JavaScript, connected to MongoDB through Mongoose. Everything is in `backend/src`:
+## Week 1: Setup and Authentication
 
-| Path | What it does |
+| Requirement | Where it is |
 | --- | --- |
-| `server.js` | Connects to MongoDB, then starts the API on port 5000 |
-| `app.js` | Mounts CORS, the rate limiter, the JSON parser and the routes |
-| `config/` | `env.js` reads `PORT`, `MONGODB_URI` and `JWT_SECRET`. `database.js` connects Mongoose. |
-| `models/` | `User.js`, a customer's trade account |
-| `routes/` | `healthRoutes.js`, the `/api/health` route |
-| `controllers/` | `healthController.js` sends the answer |
-| `services/` | `healthService.js` checks the MongoDB connection |
-| `middleware/` | `rateLimiter.js` allows 300 requests per IP address every 15 minutes. `errorHandler.js` answers errors as JSON. |
+| Public website | `client/public-website` |
+| User panel | `client/user-panel` |
+| Web admin | `client/web-admin` |
+| Shared UI: Header, Footer, Button, Input, Modal | `client/shared-ui/src/components` |
+| Express server | `backend/src/server.js`, `backend/src/app.js` |
+| MongoDB connection | `backend/src/config/database.js` |
+| CORS | `backend/src/app.js` |
+| Rate limiter | `backend/src/middleware/rateLimiter.js` |
+| User model | `backend/src/models/User.js` |
+| Register and login | `backend/src/routes/authRoutes.js`, `backend/src/services/authService.js` |
+| Health check | `backend/src/routes/healthRoutes.js`, `backend/src/services/healthService.js` |
 
-## Run the API
+## Run the project
 
 You need Node.js 22.22 or newer and a MongoDB database, either installed on your computer or on MongoDB Atlas.
+
+### 1. Start the API
 
 ```bash
 cd backend
@@ -33,19 +38,15 @@ In `backend/.env`, set `JWT_SECRET` to a random text of at least 32 characters. 
 node -p "require('crypto').randomBytes(32).toString('hex')"
 ```
 
-If your database is not on this computer, change `MONGODB_URI` too. Then start the API:
+If your database is not on this computer, change `MONGODB_URI` too. Then start the API at http://localhost:5000:
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:5000/api/health. When MongoDB is connected, it answers with status 200:
+### 2. Start the apps
 
-```json
-{ "status": "ok", "database": "connected", "uptime": 12 }
-```
-
-## Run the website from task 2
+In a second terminal:
 
 ```bash
 cd client
@@ -53,7 +54,32 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173.
+| App | Address | What it does |
+| --- | --- | --- |
+| Public website | http://localhost:5173 | Home, product ranges and contact pages |
+| User panel | http://localhost:5174 | Open a trade account, log in and see the account |
+| Web admin | http://localhost:5175 | Admin login and system status |
+
+### 3. Open the web admin
+
+Nobody can register as an admin. Open a trade account in the user panel, then run this in the `backend` folder with the same email:
+
+```bash
+npm run make-admin -- you@example.com
+```
+
+## API
+
+| Request | Send | Answer |
+| --- | --- | --- |
+| `GET /api/health` | | `200` with `"status": "ok"`, or `503` when MongoDB is not connected |
+| `POST /api/auth/register` | `name`, `businessName`, `abn`, `licenceNumber`, `email`, `password` | `201` with a token and the user |
+| `POST /api/auth/login` | `email`, `password` | `200` with a token and the user |
+| `GET /api/auth/me` | `Authorization: Bearer <token>` | `200` with the user |
+
+- An ABN must pass the official ABN checksum. Use `51 824 753 556` for testing.
+- Passwords are stored as bcrypt hashes and are never sent back.
+- Each IP address can make 300 requests and 10 failed logins every 15 minutes.
 
 ## Business details
 

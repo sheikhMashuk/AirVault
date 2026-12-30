@@ -1,7 +1,9 @@
-import { Button } from '@airvault/shared-ui';
+import { Button, USER_PANEL_URL } from '@airvault/shared-ui';
 import { useState } from 'react';
 import { Link } from 'react-router';
+import HowItWorks from '../components/HowItWorks.jsx';
 import NumberBadge from '../components/NumberBadge.jsx';
+import OpenAccount from '../components/OpenAccount.jsx';
 import SystemDiagram from '../components/SystemDiagram.jsx';
 import { products } from '../products.js';
 
@@ -19,12 +21,13 @@ export default function Home() {
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
               Advanced Air Parts supplies HVAC and refrigeration parts to licensed tradespeople
-              across Australia, for residential, commercial and industrial systems.
+              across Australia. Order for yourself at your trade price, and we send it by Australia
+              Post or StarTrack.
             </p>
             <div className="mt-8 grid gap-3 sm:flex">
-              <Button to="/products">See the parts we stock</Button>
-              <Button variant="secondary" to="/contact">
-                Talk to the trade counter
+              <Button href={`${USER_PANEL_URL}/register`}>Open a trade account</Button>
+              <Button variant="secondary" to="/products">
+                See the parts we stock
               </Button>
             </div>
           </div>
@@ -48,6 +51,8 @@ export default function Home() {
           ))}
         </ol>
       </section>
+      <HowItWorks />
+      <OpenAccount />
     </>
   );
 }

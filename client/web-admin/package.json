@@ -1,0 +1,15 @@
+{
+  "name": "web-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config ../vite.config.js --port 5175 --strictPort",
+    "build": "vite build --config ../vite.config.js"
+  },
+  "dependencies": {
+    "@airvault/shared-ui": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
