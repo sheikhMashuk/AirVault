@@ -1,0 +1,52 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import 'tailwindcss' source('../..');
+
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #10292f;
+  --color-ink-soft: #49616a;
+  --color-steel-50: #f1f5f6;
+  --color-steel-100: #e2e9eb;
+  --color-steel-200: #c9d5d9;
+  --color-steel-400: #879ca3;
+  --color-copper: #ae4a18;
+  --color-copper-dark: #8a390f;
+  --color-copper-light: #f0a676;
+  --color-copper-tint: #f9d9c4;
+  --color-frost: #25788f;
+  --color-danger: #b3261e;
+
+  --animate-flow: flow 1.8s linear infinite;
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-steel-50 text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-bold tracking-tight text-balance;
+    font-stretch: 112%;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-frost);
+    outline-offset: 2px;
+  }
+}
